@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smellie Bug Crafting</title>
+
+<style>
+/* Sarah: Floating yarn balls */
+.sarah-side .yarn {
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid #6b4423;
+    box-shadow: 0 2px 12px 0 rgba(107,68,35,0.10);
+    opacity: 0.85;
+    z-index: 2;
+    background: repeating-radial-gradient(circle at 60% 40%, #fdf6e3 0 8px, #e8d5c4 8px 16px, #f4e4d4 16px 24px);
+    animation: floatYarn 7s ease-in-out infinite alternate;
+}
+.sarah-side .yarn1 { width: 54px; height: 54px; left: 7%; top: 12%; animation-delay: 0s; }
+.sarah-side .yarn2 { width: 38px; height: 38px; left: 30%; top: 68%; animation-delay: 1.5s; }
+.sarah-side .yarn3 { width: 44px; height: 44px; left: 70%; top: 18%; animation-delay: 2.7s; }
+.sarah-side .yarn4 { width: 32px; height: 32px; left: 18%; top: 58%; animation-delay: 3.2s; }
+.sarah-side .yarn5 { width: 36px; height: 36px; left: 82%; top: 28%; animation-delay: 4.1s; }
+.sarah-side .yarn6 { width: 28px; height: 28px; left: 85%; top: 65%; animation-delay: 5.2s; }
+.sarah-side .yarn7 { width: 24px; height: 24px; left: 60%; top: 85%; animation-delay: 6s; }
+
+@keyframes floatYarn {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-24px) scale(1.07); }
+    100% { transform: translateY(0) scale(1); }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    position: relative;
+}
+
+/* Ellie Side */
+.ellie-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff006e 0%, #8338ec 50%, #3a86ff 100%);
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    overflow: hidden;
+    z-index: 1;
+    transition: clip-path 0.6s ease;
+}
+
+/* Ellie: Punky SVG and animated shapes */
+.ellie-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="120" r="50" fill="%23fff700" opacity="0.7"/><circle cx="500" cy="200" r="30" fill="%23ff006e" opacity="0.6"/><circle cx="300" cy="600" r="40" fill="%233a86ff" opacity="0.5"/><polygon points="200,400 220,440 180,440" fill="%23fff" opacity="0.7"/><polygon points="400,100 420,140 380,140" fill="%238338ec" opacity="0.7"/><rect x="80" y="500" width="30" height="30" rx="8" fill="%23ffbe0b" opacity="0.7"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Ensure pom poms are above SVG background */
+.ellie-side .pom {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(0.5px);
+    opacity: 0.85;
+    z-index: 2;
+    animation: floatPom 6s ease-in-out infinite alternate;
+    box-shadow: 0 2px 12px 0 rgba(0,0,0,0.12);
+    border: 2.5px solid #fff;
+}
+.ellie-side .pom1 { width: 54px; height: 54px; background: #fff700; left: 10%; top: 15%; animation-delay: 0s; }
+.ellie-side .pom2 { width: 38px; height: 38px; background: #ffbe0b; left: 38%; top: 68%; animation-delay: 1.2s; }
+.ellie-side .pom3 { width: 44px; height: 44px; background: #ff006e; left: 62%; top: 32%; animation-delay: 2.1s; }
+.ellie-side .pom4 { width: 32px; height: 32px; background: #3a86ff; left: 22%; top: 62%; animation-delay: 2.8s; }
+.ellie-side .pom5 { width: 36px; height: 36px; background: #8338ec; left: 72%; top: 12%; animation-delay: 3.5s; }
+.ellie-side .pom6 { width: 28px; height: 28px; background: #fff; left: 80%; top: 60%; animation-delay: 4.2s; }
+.ellie-side .pom7 { width: 24px; height: 24px; background: #ffbe0b; left: 55%; top: 80%; animation-delay: 5s; }
+
+/* Animated pom poms for Ellie */
+.ellie-side .pom {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(0.5px);
+    opacity: 0.8;
+    z-index: 1;
+    animation: floatPom 6s ease-in-out infinite alternate;
+}
+.ellie-side .pom1 { width: 48px; height: 48px; background: #fff700; left: 12%; top: 18%; animation-delay: 0s; }
+.ellie-side .pom2 { width: 32px; height: 32px; background: #ffbe0b; left: 40%; top: 70%; animation-delay: 1.2s; }
+.ellie-side .pom3 { width: 36px; height: 36px; background: #ff006e; left: 60%; top: 30%; animation-delay: 2.1s; }
+.ellie-side .pom4 { width: 24px; height: 24px; background: #3a86ff; left: 25%; top: 60%; animation-delay: 2.8s; }
+.ellie-side .pom5 { width: 28px; height: 28px; background: #8338ec; left: 70%; top: 10%; animation-delay: 3.5s; }
+
+@keyframes floatPom {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes bobEllie {
+    0%, 100% { clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); }
+    50% { clip-path: polygon(0 0, 54% 0, 54% 100%, 0 100%); }
+}
+
+.ellie-side.bobbing {
+    animation: bobEllie 4s ease-in-out infinite;
+    transition: none;
+}
+
+.ellie-side.expanded {
+    clip-path: polygon(0 0, 70% 0, 65% 100%, 0 100%);
+    z-index: 3;
+}
+
+/* Sarah Side */
+.sarah-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fdf6e3 0%, #f4e4d4 50%, #e8d5c4 100%);
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    overflow: hidden;
+    z-index: 2;
+    transition: clip-path 0.6s ease;
+}
+
+/* Sarah: Yarn balls and stitched pattern */
+.sarah-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="200" r="60" fill="%23e8d5c4" stroke="%236b4423" stroke-width="4"/><circle cx="480" cy="600" r="48" fill="%23f4e4d4" stroke="%236b4423" stroke-width="3"/><circle cx="350" cy="120" r="38" fill="%23fdf6e3" stroke="%236b4423" stroke-width="3"/><circle cx="200" cy="650" r="32" fill="%23fdf6e3" stroke="%236b4423" stroke-width="2.5"/><circle cx="520" cy="300" r="28" fill="%23e8d5c4" stroke="%236b4423" stroke-width="2.5"/><circle cx="400" cy="400" r="36" fill="%23f4e4d4" stroke="%236b4423" stroke-width="2.5"/><path d="M100 200 Q120 240 140 200" stroke="%236b4423" stroke-width="2.5" fill="none"/><path d="M480 600 Q500 640 520 600" stroke="%236b4423" stroke-width="2.5" fill="none"/><path d="M350 120 Q370 160 390 120" stroke="%236b4423" stroke-width="2.5" fill="none"/><path d="M200 650 Q220 670 240 650" stroke="%236b4423" stroke-width="2" fill="none"/><path d="M520 300 Q540 320 560 300" stroke="%236b4423" stroke-width="2" fill="none"/><path d="M400 400 Q420 440 440 400" stroke="%236b4423" stroke-width="2" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Sarah: stitched border */
+.sarah-side::after {
+    content: '';
+    position: absolute;
+    inset: 2.5% 2.5%;
+    border: 3px dashed #bfa77a;
+    border-radius: 32px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+@keyframes bobSarah {
+    0%, 100% { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
+    50% { clip-path: polygon(46% 0, 100% 0, 100% 100%, 46% 100%); }
+}
+
+.sarah-side.bobbing {
+    animation: bobSarah 4s ease-in-out infinite;
+    transition: none;
+}
+
+.sarah-side.expanded {
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 30% 100%);
+    z-index: 3;
+}
+
+/* Content */
+.content-card {
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+}
+
+.content-card h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.ellie-side h2 {
+    color: #fff;
+    text-shadow: 3px 3px 0 #000;
+    letter-spacing: 2px;
+    transform: rotate(-2deg);
+}
+
+.sarah-side h2 {
+    color: #6b4423;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 3px solid;
+    position: relative;
+}
+
+.ellie-btn {
+    background: #000;
+    color: #fff;
+    border-color: #fff;
+}
+
+.sarah-btn {
+    background: #6b4423;
+    color: #fdf6e3;
+    border-color: #6b4423;
+}
+
+/* Performance hint */
+.ellie-side,
+.sarah-side {
+    will-change: clip-path;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .ellie-side {
+        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 60%);
+    }
+
+    .sarah-side {
+        clip-path: polygon(0 40%, 100% 50%, 100% 100%, 0 100%);
+    }
+
+    .content-card h2 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="ellie-side bobbing">
+        <!-- Animated pom poms -->
+        <div class="pom pom1"></div>
+        <div class="pom pom2"></div>
+        <div class="pom pom3"></div>
+        <div class="pom pom4"></div>
+        <div class="pom pom5"></div>
+        <div class="pom pom6"></div>
+        <div class="pom pom7"></div>
+        <div class="content-card">
+            <h2>ELLIE</h2>
+            <a href="#" class="btn ellie-btn">
+                SHOP ELLIE'S CRAFTS
+            </a>
+        </div>
+    </div>
+
+    <div class="sarah-side bobbing">
+        <!-- Floating yarn balls -->
+        <div class="yarn yarn1"></div>
+        <div class="yarn yarn2"></div>
+        <div class="yarn yarn3"></div>
+        <div class="yarn yarn4"></div>
+        <div class="yarn yarn5"></div>
+        <div class="yarn yarn6"></div>
+        <div class="yarn yarn7"></div>
+        <div class="content-card">
+            <h2>Sarah</h2>
+            <a href="#" class="btn sarah-btn">
+                Shop Sarah's Crafts
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+const ellieSide = document.querySelector('.ellie-side');
+const sarahSide = document.querySelector('.sarah-side');
+
+let state = 'idle';
+
+function applyState() {
+    ellieSide.classList.remove('expanded', 'bobbing');
+    sarahSide.classList.remove('expanded', 'bobbing');
+
+    if (state === 'idle') {
+        ellieSide.classList.add('bobbing');
+        sarahSide.classList.add('bobbing');
+    }
+
+    if (state === 'ellie') {
+        ellieSide.classList.add('expanded');
+    }
+
+    if (state === 'sarah') {
+        sarahSide.classList.add('expanded');
+    }
+}
+
+ellieSide.addEventListener('pointerenter', () => {
+    state = 'ellie';
+    applyState();
+});
+
+sarahSide.addEventListener('pointerenter', () => {
+    state = 'sarah';
+    applyState();
+});
+
+window.addEventListener('pointermove', (e) => {
+    const overEllie = ellieSide.contains(e.target);
+    const overSarah = sarahSide.contains(e.target);
+
+    if (!overEllie && !overSarah) {
+        state = 'idle';
+        applyState();
+    }
+});
+
+window.addEventListener('blur', () => {
+    state = 'idle';
+    applyState();
+});
+
+applyState();
+</script>
+
+</body>
+</html>
